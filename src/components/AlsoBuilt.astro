@@ -1,0 +1,39 @@
+---
+const items = [
+  {
+    name: 'PagerLess',
+    url: 'https://github.com/AkshatforGithub/Pagerless',
+    text: 'Incident-triage agent with read-only diagnostic tools and human-approved fixes, evaluated on 15 injected infrastructure failures.',
+  },
+  {
+    name: 'TestBed',
+    url: 'https://github.com/AkshatforGithub/TestBed',
+    text: 'Fault-injecting MCP server and eval harness. A hardened agent went from 70% to 100% task success when tools fail after committing.',
+  },
+];
+---
+
+<section class="wrap also" aria-labelledby="also-title">
+  <div class="section-head mono">
+    <h2 id="also-title" class="mono">// ALSO BUILT</h2>
+    <span class="muted">No UI, code and evals on GitHub</span>
+  </div>
+  <ul>
+    {items.map((it) => (
+      <li>
+        <a href={it.url}>{it.name} ↗</a>
+        <p>{it.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .also { padding-top: 24px; padding-bottom: 72px; }
+  h2 { font-size: 13px; font-weight: 400; letter-spacing: 0.01em; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 32px; }
+  li { padding: 20px 0; border-bottom: 1px solid var(--grid); display: flex; flex-direction: column; gap: 6px; }
+  li a { font-weight: 800; font-size: 22px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; align-self: flex-start; }
+  li a:hover { color: var(--accent); }
+  li p { color: var(--ink-2); font-size: 16px; }
+</style>

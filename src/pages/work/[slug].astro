@@ -1,0 +1,118 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Pipeline from '../../components/Pipeline.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { data, id } = project;
+const { Content } = await render(project);
+const num = String(data.order).padStart(2, '0');
+---
+
+<Base title={`${data.title}: case study | Akshat`} description={data.tagline}>
+  <article class="wrap case">
+    <a class="back mono" href={`/#work`}>← All work</a>
+
+    <header class="top">
+      <div class="heading">
+        <p class="mono accent">{num} — {data.label.toUpperCase()} · CASE STUDY</p>
+        <h1>{data.title}</h1>
+        <p class="tagline">{data.tagline}</p>
+      </div>
+      <div class="links">
+        {data.live && <a class="btn btn-solid" href={data.live}>Live app ↗</a>}
+        {data.templates.map((t, i) => (
+          <a class:list={['btn', { 'btn-solid': !data.live && i === 0 }]} href={t.url}>{t.label} ↗</a>
+        ))}
+        <a class="btn" href={data.github}>GitHub ↗</a>
+      </div>
+    </header>
+    {data.liveNote && <p class="note mono">{data.liveNote}</p>}
+
+    <figure class:list={['cover', { contain: data.coverFit === 'contain' }]}>
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        widths={[640, 960, 1280, 1600]}
+        sizes="(max-width: 1180px) 100vw, 1180px"
+        loading="eager"
+        transition:name={`cover-${id}`}
+      />
+    </figure>
+
+    <dl class="metrics">
+      {data.metrics.map((m) => (
+        <div>
+          <dt class="mono">{m.label}</dt>
+          <dd>{m.value}</dd>
+        </div>
+      ))}
+    </dl>
+    {data.metricsNote && <p class="note mono">{data.metricsNote}</p>}
+
+    <Pipeline steps={data.pipeline} highlight={data.highlight} />
+
+    <div class="body">
+      <div class="prose">
+        <Content />
+        <a class="mono source" href={data.source}>Read the full case study on GitHub ↗</a>
+      </div>
+      <aside class="mono side">
+        <div><span class="muted">ROLE</span><p>{data.role}</p></div>
+        <div><span class="muted">STACK</span><p>{data.stack.join(' · ')}</p></div>
+        <div><span class="muted">NEXT</span><p><a href={`/work/${next.id}/`}>{String(next.data.order).padStart(2, '0')} — {next.data.title} →</a></p></div>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .case { display: flex; flex-direction: column; gap: 28px; padding-bottom: 48px; }
+  .back { color: var(--ink); text-decoration: none; align-self: flex-start; padding: 12px 0; margin-top: 8px; }
+  .back:hover { color: var(--accent); }
+  .top { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; border-bottom: var(--line); padding-bottom: 28px; }
+  .heading { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(48px, 8vw, 80px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+  .tagline { font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 640px; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .note { color: var(--muted); font-size: 12px; margin-top: -14px; }
+
+  .cover { margin: 0; border: var(--line); background: var(--surface-2); }
+  .cover img { width: 100%; height: auto; }
+  .cover.contain { background: var(--canvas); padding: clamp(12px, 3vw, 32px); }
+
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0; border: var(--line); background: var(--surface); }
+  .metrics div { padding: 18px 20px; display: flex; flex-direction: column-reverse; gap: 6px; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
+  dd { margin: 0; font-weight: 800; font-size: 28px; letter-spacing: -0.02em; }
+  dt { font-size: 12px; color: var(--muted); }
+
+  .body { display: flex; flex-wrap: wrap; gap: 32px 48px; margin-top: 8px; }
+  .prose { flex: 999 1 560px; min-width: 0; max-width: 740px; color: #26322b; font-size: 17px; line-height: 1.7; }
+  .side { flex: 1 1 240px; display: flex; flex-direction: column; gap: 22px; font-size: 13px; line-height: 1.7; border-left: var(--line); padding-left: 24px; align-self: flex-start; position: sticky; top: 24px; }
+  .side p { margin-top: 4px; }
+  .side a { color: var(--accent); }
+  .source { display: inline-block; margin-top: 28px; padding: 10px 0; }
+
+  .prose :global(h2) { font-size: 28px; font-weight: 800; margin: 36px 0 12px; color: var(--ink); }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p) { margin: 0 0 14px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 22px; margin: 0 0 14px; }
+  .prose :global(li) { margin-bottom: 8px; }
+  .prose :global(strong) { color: var(--ink); }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  .prose :global(th) { font-family: var(--mono); font-size: 12px; font-weight: 500; border-bottom: var(--line); background: var(--surface); }
+
+  @media (max-width: 800px) {
+    .side { position: static; border-left: 0; border-top: var(--line); padding-left: 0; padding-top: 20px; }
+  }
+</style>

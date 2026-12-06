@@ -1,0 +1,16 @@
+---
+interface Props {
+  steps: string[];
+  highlight: string;
+}
+const { steps, highlight } = Astro.props;
+---
+
+<ol class="chips" aria-label="Pipeline">
+  {steps.map((step, i) => (
+    <li>
+      <span class:list={{ hot: step === highlight }}>{step}</span>
+      {i < steps.length - 1 && <i aria-hidden="true">→</i>}
+    </li>
+  ))}
+</ol>

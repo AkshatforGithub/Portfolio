@@ -1,0 +1,17 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="wrap footer mono">
+  <span>© {year} Akshat</span>
+  <a href="https://github.com/AkshatforGithub">GitHub ↗</a>
+  <a href="https://n8n.io/creators/akshat/">n8n templates ↗</a>
+  <a href="#main">Back to top ↑</a>
+</footer>
+
+<style>
+  .footer { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; border-top: var(--line); padding-top: 24px; padding-bottom: 40px; margin-top: 32px; }
+  .footer a { color: var(--ink); padding: 10px 0; }
+  .footer a:hover { color: var(--accent); }
+  .footer span { padding: 10px 0; }
+</style>
