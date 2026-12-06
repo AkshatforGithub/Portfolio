@@ -12,6 +12,9 @@ github: https://github.com/AkshatforGithub/Relay-support-bot
 templates:
   - label: n8n template
     url: https://n8n.io/workflows/19501-route-telegram-support-with-groq-pinecone-supabase-and-slack/
+badge:
+  label: n8n Library Accepted
+  url: https://n8n.io/workflows/19501-route-telegram-support-with-groq-pinecone-supabase-and-slack/
 source: https://github.com/AkshatforGithub/Relay-support-bot/blob/main/docs/case-study.md
 role: "Solo builder: architecture, prompt engineering and implementation"
 stack: [n8n, Groq (gpt-oss-120b), Gemini embeddings, Pinecone, Supabase, Telegram, Slack]

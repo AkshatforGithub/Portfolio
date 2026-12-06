@@ -26,6 +26,7 @@ const num = String(data.order).padStart(2, '0');
       <div class="heading">
         <p class="mono accent">{num} — {data.label.toUpperCase()} · CASE STUDY</p>
         <h1>{data.title}</h1>
+        {data.badge && <a class="badge mono" href={data.badge.url}>✓ {data.badge.label} ↗</a>}
         <p class="tagline">{data.tagline}</p>
       </div>
       <div class="links">
@@ -82,6 +83,8 @@ const num = String(data.order).padStart(2, '0');
   .top { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; border-bottom: var(--line); padding-bottom: 28px; }
   .heading { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
   h1 { font-size: clamp(48px, 8vw, 80px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+  .badge { align-self: flex-start; font-size: 12px; color: var(--ink); background: var(--accent-soft); padding: 6px 10px; text-decoration: none; }
+  .badge:hover { background: var(--ink); color: var(--on-ink); }
   .tagline { font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 640px; }
   .links { display: flex; gap: 10px; flex-wrap: wrap; }
   .note { color: var(--muted); font-size: 12px; margin-top: -14px; }

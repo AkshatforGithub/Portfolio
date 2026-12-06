@@ -19,6 +19,7 @@ const projects = defineCollection({
       liveNote: z.string().optional(),
       github: z.url(),
       templates: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+      badge: z.object({ label: z.string(), url: z.url() }).optional(),
       source: z.url(),
       role: z.string(),
       stack: z.array(z.string()),

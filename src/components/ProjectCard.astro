@@ -30,6 +30,7 @@ const num = String(data.order).padStart(2, '0');
   <div class="panel">
     <span class="mono kicker">{num} — {data.label.toUpperCase()}</span>
     <span class="title">{data.title}</span>
+    {data.badge && <span class="badge mono">✓ {data.badge.label}</span>}
     <span class="blurb">{data.blurb}</span>
   </div>
   <span class="cta mono" aria-hidden="true">Case study →</span>
@@ -54,6 +55,7 @@ const num = String(data.order).padStart(2, '0');
   }
   .kicker { color: var(--accent-soft); font-size: 12px; }
   .title { font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+  .badge { align-self: flex-start; font-size: 12px; color: var(--ink); background: var(--accent-soft); padding: 4px 8px; }
   .blurb { font-size: 16px; line-height: 1.5; color: var(--on-ink-2); }
   .cta {
     position: absolute; right: 24px; bottom: 24px; background: var(--accent); color: var(--on-ink);
