@@ -14,6 +14,9 @@ templates:
     url: https://n8n.io/workflows/19735-generate-fact-checked-linkedin-posts-with-groq-gemini-pinecone-and-slack/
   - label: n8n template · ingestion
     url: https://n8n.io/workflows/19554-ingest-linkedin-posts-from-google-drive-into-pinecone-with-gemini-and-supabase/
+badge:
+  label: n8n Library Accepted
+  url: https://n8n.io/workflows/19735-generate-fact-checked-linkedin-posts-with-groq-gemini-pinecone-and-slack/
 source: https://github.com/AkshatforGithub/Catalyst#readme
 role: "Solo builder: system design, agents and workflows"
 stack: [n8n, Groq (gpt-oss-120b / 20b), Google Gemini, Pinecone, Supabase, Tesseract OCR, Google Drive, Slack, Gmail, LinkedIn]

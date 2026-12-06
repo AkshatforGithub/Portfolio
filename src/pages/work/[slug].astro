@@ -105,7 +105,15 @@ const num = String(data.order).padStart(2, '0');
   .side a { color: var(--accent); }
   .source { display: inline-block; margin-top: 28px; padding: 10px 0; }
 
-  .prose :global(h2) { font-size: 28px; font-weight: 800; margin: 36px 0 12px; color: var(--ink); }
+  .prose :global(h2) {
+    display: table; font-size: 28px; font-weight: 800; margin: 40px 0 16px; color: var(--ink);
+    padding-bottom: 8px;
+    background:
+      linear-gradient(var(--accent), var(--accent)) 0 100% / 34% 5px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 2px) / 100% 1.5px no-repeat;
+    transition: background-size .35s ease;
+  }
+  .prose :global(h2:hover) { background-size: 100% 5px, 100% 1.5px; }
   .prose :global(h2:first-child) { margin-top: 0; }
   .prose :global(p) { margin: 0 0 14px; }
   .prose :global(ul), .prose :global(ol) { padding-left: 22px; margin: 0 0 14px; }
