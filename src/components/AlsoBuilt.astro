@@ -1,12 +1,12 @@
 ---
 const items = [
   {
-    name: 'PagerLess',
+    name: 'PAGERLESS',
     url: 'https://github.com/AkshatforGithub/Pagerless',
     text: 'Incident-triage agent with read-only diagnostic tools and human-approved fixes, evaluated on 15 injected infrastructure failures.',
   },
   {
-    name: 'TestBed',
+    name: 'TESTBED',
     url: 'https://github.com/AkshatforGithub/TestBed',
     text: 'Fault-injecting MCP server and eval harness. A hardened agent went from 70% to 100% task success when tools fail after committing.',
   },
@@ -16,12 +16,11 @@ const items = [
 <section class="wrap also" aria-labelledby="also-title">
   <div class="section-head mono">
     <h2 id="also-title" class="mono">// ALSO BUILT</h2>
-    <span class="muted">No UI, code and evals on GitHub</span>
   </div>
   <ul>
     {items.map((it) => (
       <li>
-        <a href={it.url}>{it.name} ↗</a>
+        <a href={it.url}><span class="u">{it.name}</span> <span class="arr" aria-hidden="true">↗</span></a>
         <p>{it.text}</p>
       </li>
     ))}
@@ -33,7 +32,19 @@ const items = [
   h2 { font-size: 13px; font-weight: 400; letter-spacing: 0.01em; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 32px; }
   li { padding: 20px 0; border-bottom: 1px solid var(--grid); display: flex; flex-direction: column; gap: 6px; }
-  li a { font-weight: 800; font-size: 22px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; align-self: flex-start; }
-  li a:hover { color: var(--accent); }
+  li a {
+    font-weight: 800; font-stretch: 118%; font-size: clamp(24px, 2.6vw, 30px); letter-spacing: 0.01em;
+    color: var(--ink); text-decoration: none; align-self: flex-start; padding: 4px 0 8px;
+  }
+  /* Underline: a thin ink rule with an orange bar riding on it that grows across on hover. */
+  .u {
+    background:
+      linear-gradient(var(--accent), var(--accent)) 0 100% / 34% 5px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 2px) / 100% 1.5px no-repeat;
+    padding-bottom: 7px; transition: background-size .35s ease;
+  }
+  li a:hover .u, li a:focus-visible .u { background-size: 100% 5px, 100% 1.5px; }
+  .arr { font-size: 0.7em; color: var(--accent); display: inline-block; transition: transform .25s ease; }
+  li a:hover .arr { transform: translate(3px, -3px); }
   li p { color: var(--ink-2); font-size: 16px; }
 </style>
