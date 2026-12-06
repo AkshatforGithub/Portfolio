@@ -21,57 +21,54 @@ const num = String(data.order).padStart(2, '0');
     <Image
       src={data.cover}
       alt=""
-      widths={[640, 960, 1280, 1600]}
-      sizes="(max-width: 1180px) 100vw, 1180px"
+      widths={[640, 960, 1280]}
+      sizes="(max-width: 860px) 100vw, 700px"
       loading={data.order === 1 ? 'eager' : 'lazy'}
       transition:name={`cover-${id}`}
     />
+    <span class="cta mono" aria-hidden="true">Case study →</span>
   </div>
   <div class="panel">
     <span class="mono kicker">{num} — {data.label.toUpperCase()}</span>
     <span class="title">{data.title}</span>
     {data.badge && <span class="badge mono">✓ {data.badge.label}</span>}
     <span class="blurb">{data.blurb}</span>
+    <span class="stack mono">{data.stack.slice(0, 4).join(' · ')}</span>
   </div>
-  <span class="cta mono" aria-hidden="true">Case study →</span>
 </a>
 
 <style>
   .card {
-    position: relative; display: block; text-decoration: none; color: var(--ink);
-    border: var(--line); background: var(--surface-2); overflow: hidden;
-    transition: border-color .2s;
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    text-decoration: none; color: var(--ink);
+    border: var(--line); background: var(--surface); overflow: hidden;
+    transition: border-color .2s, transform .25s ease;
   }
-  .media { aspect-ratio: 16 / 9; overflow: hidden; }
-  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s ease; }
-  .contain .media { background: var(--canvas); padding: 24px 24px 120px; }
-  .contain .media img { object-fit: contain; object-position: center top; }
+  .flip .media { order: 2; border-left: var(--line); border-right: 0; }
+  .media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); border-right: var(--line); }
+  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s ease; }
+  .contain .media { background: var(--canvas); padding: 20px; }
+  .contain .media img { object-fit: contain; object-position: center; }
 
-  .panel {
-    position: absolute; left: 24px; bottom: 24px; max-width: min(520px, calc(100% - 220px));
-    background: var(--ink); color: var(--on-ink); padding: 22px 24px;
-    display: flex; flex-direction: column; gap: 10px;
-    transition: transform .25s ease;
-  }
-  .kicker { color: var(--accent-soft); font-size: 12px; }
-  .title { font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
-  .badge { align-self: flex-start; font-size: 12px; color: var(--ink); background: var(--accent-soft); padding: 4px 8px; }
-  .blurb { font-size: 16px; line-height: 1.5; color: var(--on-ink-2); }
   .cta {
-    position: absolute; right: 24px; bottom: 24px; background: var(--accent); color: var(--on-ink);
+    position: absolute; right: 16px; bottom: 16px; background: var(--accent); color: var(--on-ink);
     padding: 12px 16px; transition: background .2s;
   }
-  .flip .panel { left: auto; right: 24px; }
-  .flip .cta { right: auto; left: 24px; }
 
-  .card:hover, .card:focus-visible { border-color: var(--accent); }
-  .card:hover .panel, .card:focus-visible .panel { transform: translateY(-4px); }
-  .card:hover .media img { transform: scale(1.015); }
+  .panel { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .kicker { color: var(--accent); font-size: 12px; }
+  .title { font-size: clamp(32px, 3.6vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .badge { align-self: flex-start; font-size: 12px; color: var(--ink); background: var(--accent-soft); padding: 4px 8px; }
+  .blurb { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+  .stack { font-size: 12px; color: var(--muted); border-top: 1px solid var(--grid); padding-top: 14px; margin-top: 4px; }
+
+  .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-3px); }
+  .card:hover .media img { transform: scale(1.02); }
   .card:hover .cta { background: var(--ink); }
+  .card:hover .title { color: var(--accent); }
 
-  @media (max-width: 800px) {
-    .contain .media { padding: 16px; }
-    .panel, .flip .panel { position: static; max-width: none; transform: none !important; }
-    .cta, .flip .cta { position: static; display: block; text-align: right; }
+  @media (max-width: 860px) {
+    .card { grid-template-columns: 1fr; }
+    .media, .flip .media { order: 0; border: 0; border-bottom: var(--line); }
   }
 </style>
