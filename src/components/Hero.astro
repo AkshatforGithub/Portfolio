@@ -1,9 +1,13 @@
 ---
-const stats = [
-  { label: 'top-5 recall', project: 'PaperTrail', value: '87.1%' },
-  { label: 'drafts caught by a 2nd model', project: 'Relay, test bench', value: '~1 in 6' },
-  { label: 'emails sent without opt-in', project: 'InboxIQ', value: '0' },
-  { label: 'posts published unapproved', project: 'Catalyst', value: '0' },
+import stackSvg from '../assets/hero-stack.svg?raw';
+
+// Top-to-bottom layers of the illustration. `top` is the leader line's height as a % of the art box,
+// taken from the generator that drew the SVG (viewBox 110 20 790 600).
+const layers = [
+  { n: 'L4', name: 'Output', note: 'drafts · answers · posts', top: 18.83 },
+  { n: 'L3', name: 'Guardrails', note: 'critic · checks · human approval', top: 36.84, hot: true },
+  { n: 'L2', name: 'Agents', note: 'LangGraph · n8n · LLM calls', top: 54.83 },
+  { n: 'L1', name: 'Data', note: 'inboxes · papers · knowledge bases', top: 72.84 },
 ];
 ---
 
@@ -16,24 +20,56 @@ const stats = [
       approval built in. Each project below shows the architecture, the failure handling and the numbers.
     </p>
   </div>
-  <dl class="panel mono" aria-label="Numbers from the projects">
-    {stats.map((s) => (
-      <div class="row">
-        <dt>{s.label} <span class="muted">({s.project})</span></dt>
-        <dd>{s.value}</dd>
-      </div>
-    ))}
-  </dl>
+
+  <figure class="art" aria-label="Diagram of the layers I build: data, agents, guardrails and output">
+    <div class="stage">
+      <div class="float" aria-hidden="true" set:html={stackSvg} />
+      <ol class="labels">
+        {layers.map((l) => (
+          <li class:list={{ hot: l.hot }} style={`--top:${l.top}%`}>
+            <span class="n mono">{l.n}</span>
+            <span class="name">{l.name}</span>
+            <span class="note mono">{l.note}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </figure>
 </section>
 
 <style>
-  .hero { display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-end; padding-top: clamp(48px, 9vw, 104px); padding-bottom: 64px; }
-  .copy { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-  h1 { font-weight: 800; font-size: clamp(44px, 7.4vw, 84px); line-height: 0.98; letter-spacing: -0.035em; }
+  .hero { display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: center; padding-top: clamp(40px, 7vw, 80px); padding-bottom: 56px; }
+  .copy { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  h1 { font-weight: 800; font-size: clamp(44px, 6.6vw, 78px); line-height: 0.98; letter-spacing: -0.035em; }
   .lead { font-size: 19px; line-height: 1.6; color: var(--ink-2); max-width: 600px; }
-  .panel { flex: 1 1 320px; margin: 0; background: var(--surface); border: var(--line); padding: 8px 20px; }
-  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--grid); }
-  .row:last-child { border-bottom: 0; }
-  dt { font-size: 12.5px; line-height: 1.5; }
-  dd { margin: 0; font-family: var(--sans); font-weight: 800; font-size: 22px; white-space: nowrap; }
+
+  .art { flex: 1 1 560px; min-width: 0; margin: 0; }
+  .stage { position: relative; }
+  .float :global(svg) { display: block; width: 100%; height: auto; }
+  .float { animation: drift 7s ease-in-out infinite; }
+  @keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  .labels { list-style: none; margin: 0; padding: 0; }
+  .labels li {
+    position: absolute; left: 52.9%; right: 0; top: var(--top); transform: translateY(-50%);
+    display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline;
+    animation: drift 7s ease-in-out infinite;
+  }
+  .n { grid-row: span 2; font-size: 11px; color: var(--muted); border: 1px solid var(--muted); padding: 1px 5px; align-self: center; }
+  .name {
+    font-family: var(--sans); font-stretch: 118%; font-weight: 800; font-size: clamp(16px, 1.7vw, 21px);
+    letter-spacing: -0.01em; line-height: 1.1; text-transform: uppercase;
+  }
+  .note { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .hot .name { color: var(--accent); }
+  .hot .n { color: var(--accent); border-color: var(--accent); }
+
+  /* Narrow screens: the drawing is too small for side labels, so they become a list under it. */
+  @media (max-width: 720px) {
+    .stage { overflow: hidden; }
+    .float :global(svg) { width: 150%; max-width: none; margin-left: 12%; }
+    .labels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-top: 8px; border-top: var(--line); padding-top: 16px; }
+    .labels li { position: static; transform: none; animation: none; }
+    .float :global(svg line), .float :global(svg circle[r="3.5"]) { display: none; }
+  }
 </style>
