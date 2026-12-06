@@ -13,7 +13,7 @@ const num = String(data.order).padStart(2, '0');
 ---
 
 <a
-  class:list={['card', { flip, contain: data.coverFit === 'contain' }]}
+  class:list={['row', { flip, contain: data.coverFit === 'contain' }]}
   href={`/work/${id}/`}
   aria-label={`${data.title}: ${data.blurb} Open the case study.`}
 >
@@ -22,14 +22,14 @@ const num = String(data.order).padStart(2, '0');
       src={data.cover}
       alt=""
       widths={[640, 960, 1280]}
-      sizes="(max-width: 860px) 100vw, 700px"
+      sizes="(max-width: 860px) 100vw, 680px"
       loading={data.order === 1 ? 'eager' : 'lazy'}
       transition:name={`cover-${id}`}
     />
     <span class="cta mono" aria-hidden="true">Case study →</span>
   </div>
-  <div class="panel">
-    <span class="mono kicker">{num} — {data.label.toUpperCase()}</span>
+  <div class="text">
+    <span class="mono kicker">{num} · {data.label.toUpperCase()}</span>
     <span class="title">{data.title}</span>
     {data.badge && <span class="badge mono">✓ {data.badge.label}</span>}
     <span class="blurb">{data.blurb}</span>
@@ -38,37 +38,44 @@ const num = String(data.order).padStart(2, '0');
 </a>
 
 <style>
-  .card {
-    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  .row {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 48px); row-gap: 24px;
+    align-items: center; padding: clamp(36px, 5vw, 60px) 0; border-bottom: 1px solid var(--ink);
     text-decoration: none; color: var(--ink);
-    border: var(--line); background: var(--surface); overflow: hidden;
-    transition: border-color .2s, transform .25s ease;
   }
-  .flip .media { order: 2; border-left: var(--line); border-right: 0; }
-  .media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); border-right: var(--line); }
-  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s ease; }
-  .contain .media { background: var(--canvas); padding: 20px; }
-  .contain .media img { object-fit: contain; object-position: center; }
+  .media {
+    grid-column: 1 / span 7; position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    border: var(--line); background: var(--surface-2); transition: border-color .2s;
+  }
+  .text { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 14px; }
+  .flip .media { grid-column: 6 / span 7; order: 2; }
+  .flip .text { grid-column: 1 / span 5; order: 1; }
 
+  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s ease; }
+  .contain .media { background: var(--canvas); padding: 18px; }
+  .contain .media img { object-fit: contain; object-position: center; }
   .cta {
     position: absolute; right: 16px; bottom: 16px; background: var(--accent); color: var(--on-ink);
-    padding: 12px 16px; transition: background .2s;
+    padding: 11px 15px; transition: background .2s;
   }
 
-  .panel { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-  .kicker { color: var(--accent); font-size: 12px; }
-  .title { font-size: clamp(32px, 3.6vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .kicker { color: var(--accent); font-size: 12px; letter-spacing: 0.04em; }
+  .title {
+    font-size: clamp(36px, 4.2vw, 54px); font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+    align-self: flex-start; padding-bottom: 6px;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 3px no-repeat;
+    transition: background-size .35s ease, color .2s;
+  }
   .badge { align-self: flex-start; font-size: 12px; color: var(--ink); background: var(--accent-soft); padding: 4px 8px; }
-  .blurb { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
-  .stack { font-size: 12px; color: var(--muted); border-top: 1px solid var(--grid); padding-top: 14px; margin-top: 4px; }
+  .blurb { font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+  .stack { font-size: 12px; color: var(--muted); }
 
-  .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-3px); }
-  .card:hover .media img { transform: scale(1.02); }
-  .card:hover .cta { background: var(--ink); }
-  .card:hover .title { color: var(--accent); }
+  .row:hover .media, .row:focus-visible .media { border-color: var(--accent); }
+  .row:hover .media img { transform: scale(1.02); }
+  .row:hover .cta { background: var(--ink); }
+  .row:hover .title, .row:focus-visible .title { background-size: 100% 3px; }
 
   @media (max-width: 860px) {
-    .card { grid-template-columns: 1fr; }
-    .media, .flip .media { order: 0; border: 0; border-bottom: var(--line); }
+    .media, .text, .flip .media, .flip .text { grid-column: 1 / -1; order: 0; }
   }
 </style>
