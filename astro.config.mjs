@@ -10,5 +10,6 @@ export default defineConfig({
   // Catalyst moved from a case study to "Also built"; keep old links working.
   redirects: {
     '/work/catalyst': 'https://github.com/AkshatforGithub/Catalyst',
+    '/work/relay': 'https://github.com/AkshatforGithub/Relay-support-bot',
   },
 });

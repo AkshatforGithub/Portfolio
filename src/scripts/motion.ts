@@ -137,6 +137,40 @@ function marquee() {
   };
 }
 
+function seal() {
+  const el = $('[data-seal]');
+  const ring = el && $('[data-seal-ring]', el);
+  const core = el && $('[data-seal-core]', el);
+  if (!el || !ring || !core) return;
+  el.classList.add('is-live');
+  gsap.set([ring, core], { transformOrigin: '50% 50%' });
+  const spin = gsap.to(ring, { rotation: 360, ease: 'none', duration: 30, repeat: -1 });
+  // Stamp in: drops onto the section rule with a slight overshoot.
+  gsap.from(el, {
+    scale: 0.4, rotation: -120, autoAlpha: 0, duration: 1.3, ease: 'back.out(1.6)',
+    scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+  });
+  ScrollTrigger.create({
+    trigger: el, start: 'top bottom', end: 'bottom top',
+    onUpdate(self) {
+      const v = self.getVelocity();
+      const boost = Math.sign(v || 1) * (1 + Math.min(Math.abs(v) / 120, 12));
+      gsap.timeline({ overwrite: true })
+        .to(spin, { timeScale: boost, duration: 0.2, ease: 'power2.out' })
+        .to(spin, { timeScale: 1, duration: 1.4, ease: 'power2.inOut' });
+    },
+  });
+  const on = () => { gsap.to(spin, { timeScale: 6, duration: 0.6, overwrite: true }); gsap.to(core, { scale: 1.08, duration: 0.5, ease: 'back.out(3)' }); };
+  const off = () => { gsap.to(spin, { timeScale: 1, duration: 1.2, overwrite: true }); gsap.to(core, { scale: 1, duration: 0.6, ease: 'power3.out' }); };
+  el.addEventListener('mouseenter', on);
+  el.addEventListener('mouseleave', off);
+  return () => {
+    el.classList.remove('is-live');
+    el.removeEventListener('mouseenter', on);
+    el.removeEventListener('mouseleave', off);
+  };
+}
+
 function sectionHeads() {
   for (const head of $$('.section-head')) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 88%' } });
@@ -329,7 +363,7 @@ function init() {
       }
       heroIntro();
       if (wide) heroExplode();
-      cleanups.push(marquee());
+      cleanups.push(marquee(), seal());
       sectionHeads();
       projectRows();
       caseStudy();

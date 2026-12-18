@@ -4,24 +4,27 @@ interface Item {
   url: string;
   text: string;
   live?: string;
+  template?: string;
   badge?: { label: string; url: string };
 }
 
+const relayTemplate = 'https://n8n.io/workflows/19501-route-telegram-support-with-groq-pinecone-supabase-and-slack/';
+const catalystTemplate = 'https://n8n.io/workflows/19735-generate-fact-checked-linkedin-posts-with-groq-gemini-pinecone-and-slack/';
+
 const items: Item[] = [
+  {
+    name: 'RELAY',
+    url: 'https://github.com/AkshatforGithub/Relay-support-bot',
+    text: 'A Telegram support agent in n8n. A second model checks every drafted answer and caught about 1 in 6; anything it can\u2019t solve becomes a tracked Slack ticket.',
+    template: relayTemplate,
+    badge: { label: 'n8n Library Accepted', url: relayTemplate },
+  },
   {
     name: 'CATALYST',
     url: 'https://github.com/AkshatforGithub/Catalyst',
     text: 'Two n8n workflows that learn from strong LinkedIn posts, write only from your source material, fact-check the draft and wait for approval in Slack.',
-    badge: {
-      label: 'n8n Library Accepted',
-      url: 'https://n8n.io/workflows/19735-generate-fact-checked-linkedin-posts-with-groq-gemini-pinecone-and-slack/',
-    },
-  },
-  {
-    name: 'WAYPOINT',
-    url: 'https://github.com/AkshatforGithub/routesphere',
-    live: 'https://routesphere-nine.vercel.app',
-    text: 'Delivery dispatch on a live map. Routes plan around time windows, duplicate or impossible GPS points never move a van, and a delay agent waits for a dispatcher\u2019s OK.',
+    template: catalystTemplate,
+    badge: { label: 'n8n Library Accepted', url: catalystTemplate },
   },
   {
     name: 'PAGERLESS',
@@ -34,20 +37,37 @@ const items: Item[] = [
     text: 'Fault-injecting MCP server and eval harness. A hardened agent went from 70% to 100% task success when tools fail after committing.',
   },
 ];
+
+const sealText = 'N8N VERIFIED CREATOR \u2726 6 TEMPLATES IN THE LIBRARY \u2726 ';
 ---
 
 <section class="wrap also" aria-labelledby="also-title">
   <div class="section-head mono">
     <h2 id="also-title" class="mono" data-scramble>// ALSO BUILT</h2>
   </div>
+  <a class="seal" href="https://n8n.io/creators/akshat/" data-seal aria-label="n8n Verified Creator, 6 templates in the n8n library. Open my n8n creator profile">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="seal-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+      <g data-seal-ring>
+        <circle cx="100" cy="100" r="97" class="rim" />
+        <text><textPath href="#seal-path" textLength="488" lengthAdjust="spacing">{sealText}</textPath></text>
+      </g>
+      <g class="core" data-seal-core>
+        <circle cx="100" cy="100" r="52" />
+        <path d="M78 101 l15 15 l30 -32" />
+        <text x="100" y="140" text-anchor="middle">n8n</text>
+      </g>
+    </svg>
+  </a>
   <ul data-stagger>
     {items.map((it) => (
       <li>
         <a href={it.url}><span class="u">{it.name}</span> <span class="arr" aria-hidden="true">↗</span></a>
         <p>{it.text}</p>
-        {(it.live || it.badge) && (
+        {(it.live || it.badge || it.template) && (
           <p class="extra mono">
-            {it.badge && <a class="badge" href={it.badge.url}>✓ {it.badge.label} ↗</a>}
+            {it.badge && <a class="badge" href={it.badge.url}>✓ {it.badge.label}</a>}
+            {it.template && <a class="live" href={it.template}>n8n template ↗</a>}
             {it.live && <a class="live" href={it.live}>Live demo ↗</a>}
           </p>
         )}
@@ -57,7 +77,27 @@ const items: Item[] = [
 </section>
 
 <style>
-  .also { padding-top: 24px; padding-bottom: 72px; }
+  .also { padding-top: 24px; padding-bottom: 72px; position: relative; }
+  /* Verified-creator seal: a stamp that sits on the section rule and spins (see motion.ts). */
+  .seal {
+    position: absolute; right: var(--pad); top: -38px; z-index: 3;
+    width: 136px; height: 136px; display: block; color: var(--ink); text-decoration: none;
+    filter: drop-shadow(0 10px 18px rgb(30 42 35 / .18));
+  }
+  .seal svg { width: 100%; height: 100%; overflow: visible; }
+  .seal .rim { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .seal text { font-family: var(--mono); font-size: 15.5px; font-weight: 600; letter-spacing: .06em; fill: var(--ink); }
+  .seal .core circle { fill: var(--ink); transition: fill .3s ease; }
+  .seal .core path { fill: none; stroke: var(--paper); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .seal .core text { fill: var(--accent-soft); font-size: 13px; letter-spacing: .12em; }
+  .seal:hover .core circle, .seal:focus-visible .core circle { fill: var(--accent); }
+  .seal:hover .core text, .seal:focus-visible .core text { fill: var(--paper); }
+  .seal [data-seal-ring], .seal [data-seal-core] { transform-box: fill-box; transform-origin: 50% 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .seal:not(.is-live) [data-seal-ring] { animation: seal-spin 30s linear infinite; }
+  }
+  @keyframes seal-spin { to { transform: rotate(360deg); } }
+  @media (max-width: 720px) { .seal { width: 96px; height: 96px; top: -22px; } }
   h2 { font-size: 13px; font-weight: 400; letter-spacing: 0.01em; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 48px; }
   li { padding: 20px 0; border-bottom: 1px solid var(--grid); display: flex; flex-direction: column; gap: 6px; }
