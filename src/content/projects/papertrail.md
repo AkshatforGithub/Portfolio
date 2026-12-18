@@ -1,6 +1,6 @@
 ---
 title: PaperTrail
-order: 2
+order: 4
 kind: code
 label: Code · Live app
 blurb: "Research Q&A over 100 arXiv papers that cites every sentence or says it doesn't know. Hybrid search lifted recall from 68.6% to 87.1%."

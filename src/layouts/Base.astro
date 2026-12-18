@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 
 interface Props {
@@ -36,6 +37,13 @@ const ogImage = new URL('/og.png', Astro.site);
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      // Hide the hero until motion.ts has split it, so the intro starts clean. Removed on init, or after 2.5 s regardless.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('motion-pending');
+        setTimeout(() => document.documentElement.classList.remove('motion-pending'), 2500);
+      }
+    </script>
     <ClientRouter />
   </head>
   <body>
@@ -45,10 +53,14 @@ const ogImage = new URL('/og.png', Astro.site);
       <slot />
     </main>
     <Footer />
+    <div class="cursor-label" data-cursor aria-hidden="true">View case<br />study →</div>
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>
 
 <style>
-  .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--on-ink); padding: 10px 14px; z-index: 10; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--on-ink); padding: 10px 14px; z-index: 80; }
   .skip:focus { left: 8px; }
 </style>

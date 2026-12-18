@@ -1,17 +1,31 @@
 ---
 ---
 
-<header class="wrap header">
+<header class="site-header" data-header>
+  <div class="wrap header">
   <a class="brand mono" href="/">AKSHAT / SYSTEMS</a>
   <nav class="mono" aria-label="Main">
     <a href="/#work">WORK</a>
     <a href="/#contact">CONTACT</a>
     <a href="https://github.com/AkshatforGithub" class="ext">GITHUB ↗</a>
   </nav>
+  </div>
+  <div class="progress" data-progress aria-hidden="true"></div>
 </header>
 
 <style>
-  .header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; }
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    transition: transform .45s cubic-bezier(.22,1,.36,1), background-color .3s, border-color .3s;
+    border-bottom: 1px solid transparent;
+  }
+  :global(html.scrolled) .site-header {
+    background-color: rgba(230, 233, 225, .82); border-bottom-color: var(--grid);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  }
+  :global(html.header-hidden) .site-header { transform: translateY(-100%); }
+  .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+  .header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
   .brand { border: var(--line); padding: 8px 12px; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
   .brand:hover { background: var(--ink); color: var(--on-ink); }
   nav { display: flex; gap: 8px 22px; flex-wrap: wrap; }

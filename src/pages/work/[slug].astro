@@ -25,11 +25,11 @@ const num = String(data.order).padStart(2, '0');
     <header class="top">
       <div class="heading">
         <p class="mono accent">{num} — {data.label.toUpperCase()} · CASE STUDY</p>
-        <h1>{data.title}</h1>
+        <h1 data-case-title>{data.title}</h1>
         {data.badge && <a class="badge mono" href={data.badge.url}>✓ {data.badge.label} ↗</a>}
-        <p class="tagline">{data.tagline}</p>
+        <p class="tagline" data-case-fade>{data.tagline}</p>
       </div>
-      <div class="links">
+      <div class="links" data-case-fade>
         {data.live && <a class="btn btn-solid" href={data.live}>Live app ↗</a>}
         {data.templates.map((t, i) => (
           <a class:list={['btn', { 'btn-solid': !data.live && i === 0 }]} href={t.url}>{t.label} ↗</a>
@@ -50,11 +50,11 @@ const num = String(data.order).padStart(2, '0');
       />
     </figure>
 
-    <dl class="metrics">
+    <dl class="metrics" data-metrics>
       {data.metrics.map((m) => (
         <div>
           <dt class="mono">{m.label}</dt>
-          <dd>{m.value}</dd>
+          <dd data-countup>{m.value}</dd>
         </div>
       ))}
     </dl>
@@ -63,11 +63,11 @@ const num = String(data.order).padStart(2, '0');
     <Pipeline steps={data.pipeline} highlight={data.highlight} />
 
     <div class="body">
-      <div class="prose">
+      <div class="prose" data-prose>
         <Content />
         <a class="mono source" href={data.source}>Read the full case study on GitHub ↗</a>
       </div>
-      <aside class="mono side">
+      <aside class="mono side" data-side>
         <div><span class="muted">ROLE</span><p>{data.role}</p></div>
         <div><span class="muted">STACK</span><p>{data.stack.join(' · ')}</p></div>
         <div><span class="muted">NEXT</span><p><a href={`/work/${next.id}/`}>{String(next.data.order).padStart(2, '0')} — {next.data.title} →</a></p></div>
@@ -100,7 +100,7 @@ const num = String(data.order).padStart(2, '0');
 
   .body { display: flex; flex-wrap: wrap; gap: 32px 48px; margin-top: 8px; }
   .prose { flex: 999 1 560px; min-width: 0; max-width: 740px; color: #26322b; font-size: 17px; line-height: 1.7; }
-  .side { flex: 1 1 240px; display: flex; flex-direction: column; gap: 22px; font-size: 13px; line-height: 1.7; border-left: var(--line); padding-left: 24px; align-self: flex-start; position: sticky; top: 24px; }
+  .side { flex: 1 1 240px; display: flex; flex-direction: column; gap: 22px; font-size: 13px; line-height: 1.7; border-left: var(--line); padding-left: 24px; align-self: flex-start; position: sticky; top: 88px; }
   .side p { margin-top: 4px; }
   .side a { color: var(--accent); }
   .source { display: inline-block; margin-top: 28px; padding: 10px 0; }

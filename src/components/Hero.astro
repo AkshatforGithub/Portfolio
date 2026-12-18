@@ -13,20 +13,24 @@ const layers = [
 
 <section class="wrap hero">
   <div class="copy">
-    <p class="mono accent">// AI ENGINEER: AGENTS, RAG, AUTOMATION</p>
-    <h1>Agents with guardrails.<br />Measured, not guessed.</h1>
-    <p class="lead">
+    <p class="mono accent" data-scramble>// AI ENGINEER: AGENTS, RAG, AUTOMATION</p>
+    <h1 data-hero-title>Agents with guardrails.<br />Measured, not guessed.</h1>
+    <p class="lead" data-hero-fade>
       Agents that check their own answers. Workflows that fail safely. A person approves what matters.
-      Four builds below, with how they work.
+      Five builds below, with how they work.
     </p>
+    <div class="ctas" data-hero-fade>
+      <a class="btn btn-solid" href="#work" data-magnetic>See the work ↓</a>
+      <a class="btn" href="#contact" data-magnetic>Email me</a>
+    </div>
   </div>
 
-  <figure class="art" aria-label="Diagram of the layers I build: data, agents, guardrails and output">
+  <figure class="art" data-stack aria-label="Diagram of the layers I build: data, agents, guardrails and output">
     <div class="stage">
       <div class="float" aria-hidden="true" set:html={stackSvg} />
       <ol class="labels">
         {layers.map((l) => (
-          <li class:list={{ hot: l.hot }} style={`--top:${l.top}%`}>
+          <li class:list={{ hot: l.hot }} style={`--top:${l.top}%`} data-label={l.name.toLowerCase()}>
             <span class="n mono">{l.n}</span>
             <span class="name">{l.name}</span>
             <span class="note mono">{l.note}</span>
@@ -46,14 +50,13 @@ const layers = [
   .art { flex: 1 1 560px; min-width: 0; margin: 0; }
   .stage { position: relative; }
   .float :global(svg) { display: block; width: 100%; height: auto; }
-  .float { animation: drift 7s ease-in-out infinite; }
-  @keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .float :global([data-layer]) { transform-box: view-box; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 
   .labels { list-style: none; margin: 0; padding: 0; }
   .labels li {
     position: absolute; left: 52.9%; right: 0; top: var(--top); transform: translateY(-50%);
     display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline;
-    animation: drift 7s ease-in-out infinite;
   }
   .n { grid-row: span 2; font-size: 11px; color: var(--muted); border: 1px solid var(--muted); padding: 1px 5px; align-self: center; }
   .name {
@@ -69,7 +72,7 @@ const layers = [
     .stage { overflow: hidden; }
     .float :global(svg) { width: 150%; max-width: none; margin-left: 12%; }
     .labels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-top: 8px; border-top: var(--line); padding-top: 16px; }
-    .labels li { position: static; transform: none; animation: none; }
+    .labels li { position: static; transform: none; }
     .float :global(svg line), .float :global(svg circle[r="3.5"]) { display: none; }
   }
 </style>

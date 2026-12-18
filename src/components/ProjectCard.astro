@@ -10,70 +10,89 @@ interface Props {
 const { project, flip = false } = Astro.props;
 const { data, id } = project;
 const num = String(data.order).padStart(2, '0');
+const href = `/work/${id}/`;
 ---
 
-<a
-  class:list={['row', { flip, contain: data.coverFit === 'contain' }]}
-  href={`/work/${id}/`}
-  aria-label={`${data.title}: ${data.blurb} Open the case study.`}
->
-  <div class="media">
-    <Image
-      src={data.cover}
-      alt=""
-      widths={[640, 960, 1280]}
-      sizes="(max-width: 860px) 100vw, 680px"
-      loading={data.order === 1 ? 'eager' : 'lazy'}
-      transition:name={`cover-${id}`}
-    />
+<article class:list={['row', { flip, contain: data.coverFit === 'contain' }]} data-row>
+  <div class="media" data-cover>
+    <div class="clip" data-cover-clip>
+      <Image
+        src={data.cover}
+        alt=""
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 860px) 100vw, 680px"
+        loading={data.order === 1 ? 'eager' : 'lazy'}
+        transition:name={`cover-${id}`}
+        data-cover-img
+      />
+    </div>
     <span class="cta mono" aria-hidden="true">Case study →</span>
   </div>
-  <div class="text">
-    <span class="mono kicker">{num} · {data.label.toUpperCase()}</span>
-    <span class="title">{data.title}</span>
+  <div class="text" data-row-text>
+    <span class="mono kicker"><span data-count={data.order}>{num}</span> · {data.label.toUpperCase()}</span>
+    <h3 class="title"><a href={href} class="stretch" aria-label={`${data.title}: open the case study`}>{data.title}</a></h3>
     {data.badge && <span class="badge mono">✓ {data.badge.label}</span>}
-    <span class="blurb">{data.blurb}</span>
+    <p class="blurb">{data.blurb}</p>
     <span class="stack mono">{data.stack.slice(0, 4).join(' · ')}</span>
+    <span class="links mono">
+      {data.live && <a href={data.live}>Live demo ↗</a>}
+      {data.templates[0] && !data.live && <a href={data.templates[0].url}>n8n template ↗</a>}
+      <a href={data.github}>Code ↗</a>
+    </span>
   </div>
-</a>
+</article>
 
 <style>
   .row {
+    position: relative;
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 48px); row-gap: 24px;
     align-items: center; padding: clamp(36px, 5vw, 60px) 0; border-bottom: 1px solid var(--ink);
-    text-decoration: none; color: var(--ink);
+    color: var(--ink);
   }
   .media {
-    grid-column: 1 / span 7; position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    grid-column: 1 / span 7; position: relative; aspect-ratio: 16 / 10;
     border: var(--line); background: var(--surface-2); transition: border-color .2s;
   }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
   .text { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 14px; }
   .flip .media { grid-column: 6 / span 7; order: 2; }
   .flip .text { grid-column: 1 / span 5; order: 1; }
 
-  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s ease; }
-  .contain .media { background: var(--canvas); padding: 18px; }
+  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .contain .media { background: var(--canvas); }
+  .contain .clip { inset: 18px; }
   .contain .media img { object-fit: contain; object-position: center; }
   .cta {
     position: absolute; right: 16px; bottom: 16px; background: var(--accent); color: var(--on-ink);
-    padding: 11px 15px; transition: background .2s;
+    padding: 11px 15px; transition: background .2s, opacity .2s;
   }
+  /* With the cursor label active (fine pointers), the static button steps aside. */
+  :global(html.has-cursor) .cta { opacity: 0; }
 
   .kicker { color: var(--accent); font-size: 12px; letter-spacing: 0.04em; }
   .title {
-    font-size: clamp(36px, 4.2vw, 54px); font-weight: 800; letter-spacing: -0.03em; line-height: 1;
-    align-self: flex-start; padding-bottom: 6px;
+    margin: 0; font-size: clamp(36px, 4.2vw, 54px); font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+    align-self: flex-start;
+  }
+  .title a {
+    color: var(--ink); text-decoration: none; display: inline-block; padding-bottom: 6px;
     background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 3px no-repeat;
     transition: background-size .35s ease, color .2s;
   }
+  /* The title link covers the whole row, so the row still opens the case study. */
+  .stretch::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .stretch:focus-visible { outline: none; }
+  .row:has(.stretch:focus-visible) { outline: 2px solid var(--accent); outline-offset: 6px; }
+
   .badge { align-self: flex-start; font-size: 12px; color: var(--ink); background: var(--accent-soft); padding: 4px 8px; }
   .blurb { font-size: 17px; line-height: 1.6; color: var(--ink-2); }
   .stack { font-size: 12px; color: var(--muted); }
+  .links { position: relative; z-index: 2; display: flex; gap: 20px; font-size: 13px; }
+  .links a { padding: 8px 0; }
 
-  .row:hover .media, .row:focus-visible .media { border-color: var(--accent); }
-  .row:hover .media img { transform: scale(1.02); }
+  .row:hover .media, .row:focus-within .media { border-color: var(--accent); }
   .row:hover .cta { background: var(--ink); }
-  .row:hover .title, .row:focus-visible .title { background-size: 100% 3px; }
+  .row:hover .title a, .row:focus-within .title a { background-size: 100% 3px; }
 
   @media (max-width: 860px) {
     .media, .text, .flip .media, .flip .text { grid-column: 1 / -1; order: 0; }

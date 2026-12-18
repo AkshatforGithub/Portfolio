@@ -4,8 +4,8 @@ const email = 'akshat4work2004@gmail.com';
 
 <section id="contact" class="wrap contact" aria-labelledby="contact-title">
   <div class="copy">
-    <p class="mono accent">// CONTACT</p>
-    <h2 id="contact-title">Got a manual process that eats your week?</h2>
+    <p class="mono accent" data-scramble>// CONTACT</p>
+    <h2 id="contact-title" data-words>Got a manual process that eats your week?</h2>
     <p class="muted">Tell me what your team does by hand today. I'll reply with how I'd turn it into a system that runs on its own and only asks you when it should.</p>
     <a class="mono mail" href={`mailto:${email}`}>{email} ↗</a>
   </div>
@@ -13,7 +13,7 @@ const email = 'akshat4work2004@gmail.com';
     <label>Name<input required name="name" autocomplete="name" /></label>
     <label>Email<input required type="email" name="email" autocomplete="email" /></label>
     <label>What are you building?<textarea required name="message" rows="5"></textarea></label>
-    <button class="btn btn-solid" type="submit">Send message →</button>
+    <button class="btn btn-solid" type="submit" data-magnetic>Send message →</button>
     <p class="status mono" role="status" aria-live="polite"></p>
   </form>
 </section>

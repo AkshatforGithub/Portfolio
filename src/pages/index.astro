@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import AlsoBuilt from '../components/AlsoBuilt.astro';
+import Marquee from '../components/Marquee.astro';
 import Contact from '../components/Contact.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -14,10 +15,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   description="Python agents with real frontends and n8n systems with verification, retries and human approval built in. Case studies with architecture and numbers."
 >
   <Hero />
+  <Marquee />
   <section id="work" class="wrap work" aria-labelledby="work-title">
     <div class="section-head mono">
-      <h2 id="work-title" class="mono">// SELECTED WORK</h2>
-      <span class="muted">{String(projects.length).padStart(2, '0')} projects · open a card for the case study</span>
+      <h2 id="work-title" class="mono" data-scramble>// SELECTED WORK</h2>
+      <span class="muted">{String(projects.length).padStart(2, '0')} projects · open one for the case study</span>
     </div>
     <div class="list">
       {projects.map((p, i) => <ProjectCard project={p} flip={i % 2 === 1} />)}
@@ -28,7 +30,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 </Base>
 
 <style>
-  .work { padding-bottom: 48px; scroll-margin-top: 16px; }
+  .work { padding-top: 72px; padding-bottom: 48px; scroll-margin-top: 16px; }
   .work h2 { font-size: 13px; font-weight: 400; letter-spacing: 0.01em; }
   .list { display: flex; flex-direction: column; }
 </style>

@@ -7,4 +7,8 @@ const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export default defineConfig({
   site: host ? `https://${host}` : 'http://localhost:4321',
+  // Catalyst moved from a case study to "Also built"; keep old links working.
+  redirects: {
+    '/work/catalyst': 'https://github.com/AkshatforGithub/Catalyst',
+  },
 });

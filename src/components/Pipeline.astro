@@ -6,7 +6,7 @@ interface Props {
 const { steps, highlight } = Astro.props;
 ---
 
-<ol class="chips" aria-label="Pipeline">
+<ol class="chips" aria-label="Pipeline" data-pipeline>
   {steps.map((step, i) => (
     <li>
       <span class:list={{ hot: step === highlight }}>{step}</span>

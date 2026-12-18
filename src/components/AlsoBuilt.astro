@@ -1,5 +1,28 @@
 ---
-const items = [
+interface Item {
+  name: string;
+  url: string;
+  text: string;
+  live?: string;
+  badge?: { label: string; url: string };
+}
+
+const items: Item[] = [
+  {
+    name: 'CATALYST',
+    url: 'https://github.com/AkshatforGithub/Catalyst',
+    text: 'Two n8n workflows that learn from strong LinkedIn posts, write only from your source material, fact-check the draft and wait for approval in Slack.',
+    badge: {
+      label: 'n8n Library Accepted',
+      url: 'https://n8n.io/workflows/19735-generate-fact-checked-linkedin-posts-with-groq-gemini-pinecone-and-slack/',
+    },
+  },
+  {
+    name: 'FINCORE',
+    url: 'https://github.com/AkshatforGithub/FinCore',
+    live: 'https://fincore-beryl-six.vercel.app',
+    text: 'Wallets on a double-entry ledger. Retries never move money twice and racing transfers can\u2019t overdraw. Vitest 56/56 and pytest 21/21.',
+  },
   {
     name: 'PAGERLESS',
     url: 'https://github.com/AkshatforGithub/Pagerless',
@@ -15,13 +38,19 @@ const items = [
 
 <section class="wrap also" aria-labelledby="also-title">
   <div class="section-head mono">
-    <h2 id="also-title" class="mono">// ALSO BUILT</h2>
+    <h2 id="also-title" class="mono" data-scramble>// ALSO BUILT</h2>
   </div>
-  <ul>
+  <ul data-stagger>
     {items.map((it) => (
       <li>
         <a href={it.url}><span class="u">{it.name}</span> <span class="arr" aria-hidden="true">↗</span></a>
         <p>{it.text}</p>
+        {(it.live || it.badge) && (
+          <p class="extra mono">
+            {it.badge && <a class="badge" href={it.badge.url}>✓ {it.badge.label} ↗</a>}
+            {it.live && <a class="live" href={it.live}>Live demo ↗</a>}
+          </p>
+        )}
       </li>
     ))}
   </ul>
@@ -30,9 +59,9 @@ const items = [
 <style>
   .also { padding-top: 24px; padding-bottom: 72px; }
   h2 { font-size: 13px; font-weight: 400; letter-spacing: 0.01em; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 32px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 48px; }
   li { padding: 20px 0; border-bottom: 1px solid var(--grid); display: flex; flex-direction: column; gap: 6px; }
-  li a {
+  li > a {
     font-weight: 800; font-stretch: 118%; font-size: clamp(24px, 2.6vw, 30px); letter-spacing: 0.01em;
     color: var(--ink); text-decoration: none; align-self: flex-start; padding: 4px 0 8px;
   }
@@ -43,8 +72,12 @@ const items = [
       linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 2px) / 100% 1.5px no-repeat;
     padding-bottom: 7px; transition: background-size .35s ease;
   }
-  li a:hover .u, li a:focus-visible .u { background-size: 100% 5px, 100% 1.5px; }
+  li > a:hover .u, li > a:focus-visible .u { background-size: 100% 5px, 100% 1.5px; }
   .arr { font-size: 0.7em; color: var(--accent); display: inline-block; transition: transform .25s ease; }
-  li a:hover .arr { transform: translate(3px, -3px); }
+  li > a:hover .arr { transform: translate(3px, -3px); }
   li p { color: var(--ink-2); font-size: 16px; }
+  .extra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 4px; }
+  .extra a { font-size: 12px; padding: 6px 0; }
+  .extra .badge { color: var(--ink); background: var(--accent-soft); padding: 4px 8px; text-decoration: none; }
+  .extra .badge:hover { background: var(--ink); color: var(--on-ink); }
 </style>

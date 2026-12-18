@@ -1,6 +1,6 @@
 ---
 title: Relay
-order: 3
+order: 5
 kind: n8n
 label: n8n workflow
 blurb: "A Telegram support agent. A second model checks every drafted answer, and anything it can't solve becomes a tracked Slack ticket."

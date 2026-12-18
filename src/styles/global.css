@@ -47,6 +47,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--surface); 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .btn {
+  will-change: transform;
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   padding: 11px 18px; font-family: var(--mono); font-size: 13px;
   text-decoration: none; border: var(--line); color: var(--ink); background: transparent;
@@ -63,9 +64,38 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--surface); 
 .chips i { font-style: normal; color: var(--muted); }
 
 .section-head {
+  position: relative;
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
-  border-bottom: var(--line); padding-bottom: 14px;
+  padding-bottom: 14px;
 }
+/* The rule under a section head; motion.ts draws it across via --rule. */
+.section-head::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--ink);
+  transform: scaleX(var(--rule, 1)); transform-origin: 0 50%;
+}
+
+html.motion-pending [data-hero-title],
+html.motion-pending [data-hero-fade],
+html.motion-pending [data-stack],
+html.motion-pending [data-case-title] { visibility: hidden; }
+
+/* SplitText line masks */
+.line-mask { overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+/* Cursor label that follows the pointer over project covers (fine pointers only). */
+.cursor-label {
+  position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none;
+  display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%;
+  background: var(--ink); color: var(--on-ink); font-family: var(--mono); font-size: 12px; text-align: center; line-height: 1.35;
+  transform: translate(-50%, -50%) scale(0); opacity: 0;
+}
+
+/* Page transitions (Astro ClientRouter): the old page lifts away, the new one rises in. */
+@keyframes vt-out { to { opacity: 0; transform: translateY(-24px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(32px); } }
+::view-transition-old(root) { animation: 320ms cubic-bezier(.4,0,1,1) both vt-out; }
+::view-transition-new(root) { animation: 620ms cubic-bezier(.22,1,.36,1) 80ms both vt-in; }
+::view-transition-group(*) { animation-duration: 650ms; animation-timing-function: cubic-bezier(.22,1,.36,1); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
