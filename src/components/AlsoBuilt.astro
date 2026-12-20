@@ -45,7 +45,7 @@ const sealText = 'N8N VERIFIED CREATOR \u2726 N8N VERIFIED CREATOR \u2726 ';
   <div class="section-head mono">
     <h2 id="also-title" class="mono" data-scramble>// ALSO BUILT</h2>
   </div>
-  <a class="seal" href="https://n8n.io/creators/akshat/" data-seal aria-label="n8n Verified Creator. Open my n8n creator profile">
+  <a class="seal" target="_blank" rel="noopener noreferrer" href="https://n8n.io/creators/akshat/" data-seal aria-label="n8n Verified Creator. Open my n8n creator profile">
     <svg viewBox="0 0 200 200" aria-hidden="true">
       <defs><path id="seal-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
       <g data-seal-ring>
@@ -62,13 +62,13 @@ const sealText = 'N8N VERIFIED CREATOR \u2726 N8N VERIFIED CREATOR \u2726 ';
   <ul data-stagger>
     {items.map((it) => (
       <li>
-        <a href={it.url}><span class="u">{it.name}</span> <span class="arr" aria-hidden="true">↗</span></a>
+        <a target="_blank" rel="noopener noreferrer" href={it.url}><span class="u">{it.name}</span> <span class="arr" aria-hidden="true">↗</span></a>
         <p>{it.text}</p>
         {(it.live || it.badge || it.template) && (
           <p class="extra mono">
-            {it.badge && <a class="badge" href={it.badge.url}>✓ {it.badge.label}</a>}
-            {it.template && <a class="live" href={it.template}>n8n template ↗</a>}
-            {it.live && <a class="live" href={it.live}>Live demo ↗</a>}
+            {it.badge && <a class="badge" href={it.badge.url} target="_blank" rel="noopener noreferrer">✓ {it.badge.label}</a>}
+            {it.template && <a class="live" href={it.template} target="_blank" rel="noopener noreferrer">n8n template ↗</a>}
+            {it.live && <a class="live" href={it.live} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
           </p>
         )}
       </li>

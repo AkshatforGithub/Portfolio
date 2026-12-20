@@ -26,15 +26,15 @@ const num = String(data.order).padStart(2, '0');
       <div class="heading">
         <p class="mono accent">{num} — {data.label.toUpperCase()} · CASE STUDY</p>
         <h1 data-case-title>{data.title}</h1>
-        {data.badge && <a class="badge mono" href={data.badge.url}>✓ {data.badge.label} ↗</a>}
+        {data.badge && <a class="badge mono" href={data.badge.url} target="_blank" rel="noopener noreferrer">✓ {data.badge.label} ↗</a>}
         <p class="tagline" data-case-fade>{data.tagline}</p>
       </div>
       <div class="links" data-case-fade>
-        {data.live && <a class="btn btn-solid" href={data.live}>Live app ↗</a>}
+        {data.live && <a class="btn btn-solid" href={data.live} target="_blank" rel="noopener noreferrer">Live app ↗</a>}
         {data.templates.map((t, i) => (
-          <a class:list={['btn', { 'btn-solid': !data.live && i === 0 }]} href={t.url}>{t.label} ↗</a>
+          <a class:list={['btn', { 'btn-solid': !data.live && i === 0 }]} href={t.url} target="_blank" rel="noopener noreferrer">{t.label} ↗</a>
         ))}
-        <a class="btn" href={data.github}>GitHub ↗</a>
+        <a class="btn" href={data.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </header>
     {data.liveNote && <p class="note mono">{data.liveNote}</p>}
@@ -65,7 +65,7 @@ const num = String(data.order).padStart(2, '0');
     <div class="body">
       <div class="prose" data-prose>
         <Content />
-        <a class="mono source" href={data.source}>Read the full case study on GitHub ↗</a>
+        <a class="mono source" href={data.source} target="_blank" rel="noopener noreferrer">Read the full case study on GitHub ↗</a>
       </div>
       <aside class="mono side" data-side>
         <div><span class="muted">ROLE</span><p>{data.role}</p></div>

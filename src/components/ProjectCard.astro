@@ -35,9 +35,9 @@ const href = `/work/${id}/`;
     <p class="blurb">{data.blurb}</p>
     <span class="stack mono">{data.stack.slice(0, 4).join(' · ')}</span>
     <span class="links mono">
-      {data.live && <a href={data.live}>Live demo ↗</a>}
-      {data.templates[0] && !data.live && <a href={data.templates[0].url}>n8n template ↗</a>}
-      <a href={data.github}>Code ↗</a>
+      {data.live && <a href={data.live} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
+      {data.templates[0] && !data.live && <a href={data.templates[0].url} target="_blank" rel="noopener noreferrer">n8n template ↗</a>}
+      <a href={data.github} target="_blank" rel="noopener noreferrer">Code ↗</a>
     </span>
   </div>
 </article>
